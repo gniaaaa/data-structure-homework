@@ -3,12 +3,10 @@
 #include <cstring>
 #include <ctime>
 
-#define MAX_TOKENS 60          // 全局最大 token 上限（滑动窗口）
+#define MAX_TOKENS 60          // 全局最大上限（滑动窗口）
 #define MAX_SEQ    4096        // 顺序表容量
 #define MAX_SNAP   64          // 快照栈容量
 #define MAX_MSG    256         // 消息文本长度
-
-// ============================ 数据结构定义 ============================
 
 // --- 消息结点（单向链表）---
 typedef struct MsgNode {
