@@ -94,7 +94,7 @@ void release(Agraph &G)
             p = p->next;
             delete q;
         }
-        G->vertices[i].first = NULL;
+        G.vertices[i].first = NULL;
     }
 }
 
