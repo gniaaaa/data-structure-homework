@@ -21,9 +21,6 @@ A 中元素互不相同时，最多只有 1 个候选 k；A 中元素大量重�
 或对 A 求最小正周期后直接比较。
 */
 
-#include<iostream>
-using namespace std;
-
 bool isRightMove(int A[],int B[],int n){
     if(n<=0){
         return true;                        //空数组视为自身的循环移位
@@ -47,7 +44,7 @@ void Test(const char *name,int A[],int B[],int n){
     cout<<name<<" -> "<<(isRightMove(A,B,n)?"是循环右移":"不是循环右移")<<endl;
 }
 
-int main(){
+/*int main(){
     int a1[]={1,2,3,4,5};
     int b1[]={4,5,1,2,3};                   //A 右移 2 位
     int b2[]={3,4,5,1,2};                   //A 右移 3 位
@@ -74,4 +71,4 @@ int main(){
     Test("A=7 7 7      B=7 7 7   ",a3,b8,3);
 
     return 0;
-}
+}*/
