@@ -15,10 +15,6 @@
 
 (2) 判定算法见下面的 Judge 函数，时间复杂度 O(n)，空间复杂度 O(1)。
 */
-
-#include<iostream>
-using namespace std;
-
 bool Judge(char A[]){
     int count=0;                        //count 为当前栈内元素个数，代替真实建栈
     for(int i=0;A[i]!='\0';i++){
@@ -36,14 +32,4 @@ bool Judge(char A[]){
         }
     }
     return count==0;                    //终态栈必须为空
-}
-
-int main(){
-    char seq[4][9]={"IOIIOIOO","IOOIOIIO","IIIOIOIO","IIIOOIOO"};
-    char name[4]={'A','B','C','D'};
-    for(int i=0;i<4;i++){
-        cout<<name[i]<<" "<<seq[i]<<" -> "
-            <<(Judge(seq[i])?"合法":"非法")<<endl;
-    }
-    return 0;
 }
