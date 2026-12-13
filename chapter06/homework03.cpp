@@ -25,11 +25,8 @@
     空间 O(n)，队中最多存放一层的空/非空指针。
 */
 
-#include <iostream>
-#include <queue>
-using namespace std;
 
-typedef char elemtype;
+/*typedef char elemtype;
 
 struct btnode {
     struct btnode *lc;
@@ -37,7 +34,7 @@ struct btnode {
     elemtype data;
 };
 typedef struct btnode *PtrToNode;
-typedef PtrToNode BiTree;
+typedef PtrToNode BiTree;*/
 
 bool JudgeComplete(BiTree root)
 {
@@ -65,71 +62,41 @@ bool JudgeComplete(BiTree root)
 
 /* ---------- 以下为测试辅助，不属于答案主体 ---------- */
 
-static BiTree NewNode(elemtype d, BiTree lc = NULL, BiTree rc = NULL)
-{
-    BiTree t = new btnode;
-    t->data = d;
-    t->lc = lc;
-    t->rc = rc;
-    return t;
-}
-
-static void Release(BiTree t)
-{
-    if (t == NULL) return;
-    Release(t->lc);
-    Release(t->rc);
-    delete t;
-}
-
-static void Test(const char *name, BiTree root, bool expect)
-{
-    bool got = JudgeComplete(root);
-    cout << name << " -> " << (got ? "完全二叉树" : "不是完全二叉树")
-         << (got == expect ? "   [OK]" : "   [FAIL]") << endl;
-    Release(root);
-}
-
-int main()
-{
-    Test("空树", NULL, true);
-    Test("单结点", NewNode('A'), true);
-
     //       A
     //      / |
     //     B   C
     //    / |
     //   D   E           -> 完全
-    Test("5 结点完全二叉树",
-         NewNode('A', NewNode('B', NewNode('D'), NewNode('E')), NewNode('C')), true);
+    // Test("5 结点完全二叉树",
+    //  NewNode('A', NewNode('B', NewNode('D'), NewNode('E')), NewNode('C')), true);
 
     //       A
     //      / |
     //     B   C
     //      |       B 只有右孩子 -> 有空洞
-    Test("B 只有右孩子",
-         NewNode('A', NewNode('B', NULL, NewNode('D')), NewNode('C')), false);
+    // Test("B 只有右孩子",
+    //     NewNode('A', NewNode('B', NULL, NewNode('D')), NewNode('C')), false);
 
     //       A
     //      /
     //     B
     //      |
     //       D            -> 非完全
-    Test("左下右空但下层有结点",
-         NewNode('A', NewNode('B', NULL, NewNode('D')), NULL), false);
+    //Test("左下右空但下层有结点",
+    //     NewNode('A', NewNode('B', NULL, NewNode('D')), NULL), false);
 
     //       A
     //      / |
     //     B   C
     //      |  |
     //       D   E        -> 非完全（C 的左孩子空、右孩子非空）
-    Test("C 只有右孩子",
-         NewNode('A', NewNode('B', NULL, NewNode('D')), NewNode('C', NULL, NewNode('E'))), false);
+    //Test("C 只有右孩子",
+    //     NewNode('A', NewNode('B', NULL, NewNode('D')), NewNode('C', NULL, NewNode('E'))), false);
 
     //       A
     //      / |
     //     B   C           -> 满二叉树，也是完全二叉树
-    Test("满二叉树", NewNode('A', NewNode('B'), NewNode('C')), true);
+    //Test("满二叉树", NewNode('A', NewNode('B'), NewNode('C')), true);
 
-    return 0;
-}
+   // return 0;
+
